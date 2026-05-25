@@ -1,0 +1,511 @@
+# API Reference
+
+## Base URL
+
+```
+http://localhost:5000/api
+```
+
+## Authentication
+
+All protected endpoints require a Bearer token in the Authorization header:
+
+```
+Authorization: Bearer <token>
+```
+
+---
+
+## Auth Endpoints
+
+### Register
+
+**Endpoint:** `POST /auth/register`
+
+**Request Body:**
+```json
+{
+  "name": "John Doe",
+  "email": "john@example.com",
+  "password": "password123",
+  "confirmPassword": "password123"
+}
+```
+
+**Response:**
+```json
+{
+  "success": true,
+  "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...",
+  "user": {
+    "id": "507f1f77bcf86cd799439011",
+    "name": "John Doe",
+    "email": "john@example.com"
+  }
+}
+```
+
+---
+
+### Login
+
+**Endpoint:** `POST /auth/login`
+
+**Request Body:**
+```json
+{
+  "email": "john@example.com",
+  "password": "password123"
+}
+```
+
+**Response:**
+```json
+{
+  "success": true,
+  "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...",
+  "user": {
+    "id": "507f1f77bcf86cd799439011",
+    "name": "John Doe",
+    "email": "john@example.com"
+  }
+}
+```
+
+---
+
+### Get Profile
+
+**Endpoint:** `GET /auth/profile`
+
+**Headers:**
+```
+Authorization: Bearer <token>
+```
+
+**Response:**
+```json
+{
+  "success": true,
+  "user": {
+    "_id": "507f1f77bcf86cd799439011",
+    "name": "John Doe",
+    "email": "john@example.com",
+    "createdAt": "2024-01-15T10:30:00.000Z",
+    "updatedAt": "2024-01-15T10:30:00.000Z"
+  }
+}
+```
+
+---
+
+### Logout
+
+**Endpoint:** `POST /auth/logout`
+
+**Headers:**
+```
+Authorization: Bearer <token>
+```
+
+**Response:**
+```json
+{
+  "success": true,
+  "message": "Logged out successfully"
+}
+```
+
+---
+
+## Notes Endpoints
+
+### Create Note
+
+**Endpoint:** `POST /notes`
+
+**Headers:**
+```
+Authorization: Bearer <token>
+Content-Type: application/json
+```
+
+**Request Body:**
+```json
+{
+  "title": "Biology Basics",
+  "content": "The cell is the basic unit of life...",
+  "subject": "Science",
+  "tags": ["biology", "cells", "important"]
+}
+```
+
+**Response:**
+```json
+{
+  "success": true,
+  "note": {
+    "_id": "507f1f77bcf86cd799439011",
+    "userId": "507f1f77bcf86cd799439010",
+    "title": "Biology Basics",
+    "content": "The cell is the basic unit of life...",
+    "subject": "Science",
+    "tags": ["biology", "cells", "important"],
+    "summary": null,
+    "quiz": [],
+    "isProcessed": false,
+    "createdAt": "2024-01-15T10:30:00.000Z",
+    "updatedAt": "2024-01-15T10:30:00.000Z"
+  }
+}
+```
+
+---
+
+### Get All Notes
+
+**Endpoint:** `GET /notes`
+
+**Headers:**
+```
+Authorization: Bearer <token>
+```
+
+**Response:**
+```json
+{
+  "success": true,
+  "count": 2,
+  "notes": [
+    {
+      "_id": "507f1f77bcf86cd799439011",
+      "userId": "507f1f77bcf86cd799439010",
+      "title": "Biology Basics",
+      "content": "The cell is the basic unit of life...",
+      "subject": "Science",
+      "tags": ["biology", "cells"],
+      "summary": null,
+      "quiz": [],
+      "isProcessed": false,
+      "createdAt": "2024-01-15T10:30:00.000Z"
+    }
+  ]
+}
+```
+
+---
+
+### Get Single Note
+
+**Endpoint:** `GET /notes/:id`
+
+**Headers:**
+```
+Authorization: Bearer <token>
+```
+
+**Parameters:**
+- `id` (string, required) - Note ID
+
+**Response:**
+```json
+{
+  "success": true,
+  "note": {
+    "_id": "507f1f77bcf86cd799439011",
+    "userId": "507f1f77bcf86cd799439010",
+    "title": "Biology Basics",
+    "content": "The cell is the basic unit of life...",
+    "subject": "Science",
+    "tags": ["biology", "cells"],
+    "summary": "A concise summary...",
+    "quiz": [...],
+    "isProcessed": true,
+    "createdAt": "2024-01-15T10:30:00.000Z"
+  }
+}
+```
+
+---
+
+### Update Note
+
+**Endpoint:** `PUT /notes/:id`
+
+**Headers:**
+```
+Authorization: Bearer <token>
+Content-Type: application/json
+```
+
+**Parameters:**
+- `id` (string, required) - Note ID
+
+**Request Body:**
+```json
+{
+  "title": "Biology Basics - Updated",
+  "content": "Updated content...",
+  "subject": "Science"
+}
+```
+
+**Response:**
+```json
+{
+  "success": true,
+  "note": {
+    "_id": "507f1f77bcf86cd799439011",
+    "title": "Biology Basics - Updated",
+    "content": "Updated content...",
+    "updatedAt": "2024-01-15T11:30:00.000Z"
+  }
+}
+```
+
+---
+
+### Delete Note
+
+**Endpoint:** `DELETE /notes/:id`
+
+**Headers:**
+```
+Authorization: Bearer <token>
+```
+
+**Parameters:**
+- `id` (string, required) - Note ID
+
+**Response:**
+```json
+{
+  "success": true,
+  "message": "Note deleted successfully"
+}
+```
+
+---
+
+## AI Endpoints
+
+### Summarize Notes
+
+**Endpoint:** `POST /ai/summarize`
+
+**Headers:**
+```
+Authorization: Bearer <token>
+Content-Type: application/json
+```
+
+**Request Body:**
+```json
+{
+  "content": "The cell is the basic unit of life. It contains a nucleus, mitochondria, and other organelles..."
+}
+```
+
+**Response:**
+```json
+{
+  "success": true,
+  "summary": "A concise summary of the provided content generated by AI..."
+}
+```
+
+---
+
+### Generate Quiz
+
+**Endpoint:** `POST /ai/generate-quiz`
+
+**Headers:**
+```
+Authorization: Bearer <token>
+Content-Type: application/json
+```
+
+**Request Body:**
+```json
+{
+  "content": "The cell is the basic unit of life...",
+  "difficulty": "medium"
+}
+```
+
+**Difficulty Levels:** `easy`, `medium`, `hard`
+
+**Response:**
+```json
+{
+  "success": true,
+  "quiz": [
+    {
+      "question": "What is the basic unit of life?",
+      "options": [
+        "Atom",
+        "Cell",
+        "Molecule",
+        "Organ"
+      ],
+      "correctAnswer": 1
+    }
+  ]
+}
+```
+
+---
+
+### Process Note with AI
+
+**Endpoint:** `POST /ai/process-note/:noteId`
+
+**Headers:**
+```
+Authorization: Bearer <token>
+```
+
+**Parameters:**
+- `noteId` (string, required) - Note ID
+
+**Response:**
+```json
+{
+  "success": true,
+  "note": {
+    "_id": "507f1f77bcf86cd799439011",
+    "title": "Biology Basics",
+    "content": "...",
+    "summary": "Generated summary...",
+    "quiz": [...],
+    "isProcessed": true,
+    "updatedAt": "2024-01-15T11:30:00.000Z"
+  }
+}
+```
+
+---
+
+## Error Responses
+
+### 400 Bad Request
+
+```json
+{
+  "error": "Invalid input",
+  "message": "Title and content are required"
+}
+```
+
+### 401 Unauthorized
+
+```json
+{
+  "error": "Invalid credentials"
+}
+```
+
+### 404 Not Found
+
+```json
+{
+  "error": "Note not found"
+}
+```
+
+### 500 Internal Server Error
+
+```json
+{
+  "error": "Something went wrong!",
+  "message": "Error details..."
+}
+```
+
+---
+
+## Rate Limiting
+
+Currently, there are no rate limits configured. Consider implementing for production:
+
+```javascript
+const rateLimit = require('express-rate-limit');
+
+const limiter = rateLimit({
+  windowMs: 15 * 60 * 1000, // 15 minutes
+  max: 100 // limit each IP to 100 requests per windowMs
+});
+
+app.use('/api/', limiter);
+```
+
+---
+
+## Example Requests
+
+### Using cURL
+
+```bash
+# Register
+curl -X POST http://localhost:5000/api/auth/register \
+  -H "Content-Type: application/json" \
+  -d '{
+    "name": "John Doe",
+    "email": "john@example.com",
+    "password": "password123",
+    "confirmPassword": "password123"
+  }'
+
+# Create Note
+curl -X POST http://localhost:5000/api/notes \
+  -H "Authorization: Bearer YOUR_TOKEN" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "title": "My Notes",
+    "content": "Content here...",
+    "subject": "Science"
+  }'
+```
+
+### Using JavaScript (Axios)
+
+```javascript
+import axios from 'axios';
+
+// Login
+const response = await axios.post('http://localhost:5000/api/auth/login', {
+  email: 'john@example.com',
+  password: 'password123'
+});
+
+const token = response.data.token;
+
+// Create Note
+await axios.post(
+  'http://localhost:5000/api/notes',
+  {
+    title: 'My Notes',
+    content: 'Content here...',
+    subject: 'Science'
+  },
+  {
+    headers: {
+      Authorization: `Bearer ${token}`
+    }
+  }
+);
+```
+
+---
+
+## Webhook Support (Future)
+
+Consider adding webhooks for:
+- Note creation
+- Quiz completion
+- Summary generation
+
+---
+
+For more information, visit the [GitHub Repository](https://github.com/student477/ai-study-notes)

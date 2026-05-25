@@ -1,0 +1,31 @@
+{
+  "name": "ai-study-notes",
+  "version": "1.0.0",
+  "description": "AI-powered study notes generator with summaries and quiz creation",
+  "private": true,
+  "keywords": [
+    "ai",
+    "study",
+    "notes",
+    "quiz",
+    "openai",
+    "react",
+    "nodejs"
+  ],
+  "author": "student477",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/student477/ai-study-notes.git"
+  },
+  "scripts": {
+    "dev": "concurrently \"cd backend && npm run dev\" \"cd frontend && npm start\"",
+    "backend": "cd backend && npm run dev",
+    "frontend": "cd frontend && npm start",
+    "build": "cd frontend && npm run build",
+    "install-all": "npm install && cd backend && npm install && cd ../frontend && npm install"
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.1"
+  }
+}
